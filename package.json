@@ -1,0 +1,13 @@
+{
+  "name": "caselet-bank",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build pipeline for bespokelearning.github.io - caselet gateway",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "marked": "^15.0.0"
+  }
+}

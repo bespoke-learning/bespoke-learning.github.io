@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caselet — BespokeLearning</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="app-bar">
+  <h1>BespokeLearning</h1>
+  <p>Caselet Bank</p>
+</header>
+
+<div class="container">
+
+  <!-- OK state -->
+  <section id="caselet-view" class="card" hidden>
+    <div class="caselet-head">
+      <!-- Common glyph: document + pen -->
+      <svg class="glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Caselet">
+        <path d="M37 6H17a5 5 0 0 0-5 5v42a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V16L37 6Z" fill="#eef1fb" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M37 6v7a3 3 0 0 0 3 3h7" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M22 30h16M22 38h16M22 46h10" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/>
+        <path d="M30.8 53.8 49.2 35.4l6.4 6.4L37.2 60.2 34 57Z" fill="#fff" stroke="#2f49b8" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M36.5 48.1 42.9 54.5" stroke="#2f49b8" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <h2 id="caselet-title"></h2>
+        <p class="sub">Caselet Bank · BespokeLearning</p>
+      </div>
+    </div>
+    <div class="caselet-tools">
+      <button class="btn secondary" id="caselet-home">Enter another code</button>
+    </div>
+    <div class="caselet-body" id="caselet-body"></div>
+  </section>
+
+  <!-- ERROR state -->
+  <section id="caselet-error" class="card err-hero" hidden>
+    <svg class="glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M37 6H17a5 5 0 0 0-5 5v42a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V16L37 6Z" fill="#eef1fb" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M37 6v7a3 3 0 0 0 3 3h7" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M22 30h16M22 38h16M22 46h10" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M30.8 53.8 49.2 35.4l6.4 6.4L37.2 60.2 34 57Z" fill="#fff" stroke="#2f49b8" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M36.5 48.1 42.9 54.5" stroke="#2f49b8" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h2>Caselet not found</h2>
+    <p id="caselet-error-msg">This code doesn't match any published caselet.</p>
+    <button class="btn" id="error-home">Back to code entry</button>
+  </section>
+
+</div>
+
+<script src="caselets.js"></script>
+<script>
+(function () {
+  var CASELETS = window.CASELETS || {};
+  var view = document.getElementById("caselet-view");
+  var fail = document.getElementById("caselet-error");
+
+  function normalize(s) {
+    return String(s || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+  function goHome() { window.location.href = "index.html"; }
+
+  document.getElementById("caselet-home").addEventListener("click", goHome);
+  document.getElementById("error-home").addEventListener("click", goHome);
+
+  var p = new URLSearchParams(window.location.search);
+  var code = normalize(p.get("caselet") || p.get("c") || p.get("code"));
+  var entry = code && CASELETS[code];
+
+  if (entry) {
+    document.title = entry.title + " · BespokeLearning";
+    document.getElementById("caselet-title").textContent = entry.title;
+    document.getElementById("caselet-body").innerHTML = entry.html;
+    view.hidden = false;
+  } else {
+    document.getElementById("caselet-error-msg").textContent =
+      code ? 'No caselet matches the code "' + code + '". Please check the code shared with you.'
+           : "No caselet code was provided in the link.";
+    fail.hidden = false;
+  }
+})();
+</script>
+</body>
+</html>

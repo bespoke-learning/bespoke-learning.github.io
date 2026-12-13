@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BespokeLearning — Enter Code</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<header class="app-bar">
+  <h1>BespokeLearning</h1>
+  <p>Caselets &amp; assessments — enter the code shared with you</p>
+</header>
+
+<div class="container">
+  <section class="card launch-hero">
+    <!-- Common glyph: document + pen -->
+    <svg class="glyph" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="BespokeLearning">
+      <path d="M37 6H17a5 5 0 0 0-5 5v42a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V16L37 6Z" fill="#eef1fb" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M37 6v7a3 3 0 0 0 3 3h7" stroke="#3b5bdb" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M22 30h16M22 38h16M22 46h10" stroke="#3b5bdb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M30.8 53.8 49.2 35.4l6.4 6.4L37.2 60.2 34 57Z" fill="#fff" stroke="#2f49b8" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M36.5 48.1 42.9 54.5" stroke="#2f49b8" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <h2>ENTER CODE SHARED WITH YOU</h2>
+    <div>
+      <input id="code-input" class="launch-input" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type the code here">
+    </div>
+    <div style="margin-top:18px"><button id="code-go" class="btn" style="min-width:180px">Open</button></div>
+    <div class="launch-error" id="code-error"></div>
+  </section>
+</div>
+
+<script src="caselets.js"></script>
+<script>
+(function () {
+  var CASELETS = window.CASELETS || {};
+  var ASSESSMENTS = window.ASSESSMENT_CODES || [];
+  var input = document.getElementById("code-input");
+  var err = document.getElementById("code-error");
+
+  function normalize(s) {
+    return String(s || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+
+  /* Decide what to open, basis the code only:
+     caselet  -> caselet.html?caselet=CODE
+     assessment -> assessment-app/?code=CODE            */
+  function route(raw) {
+    var code = normalize(raw);
+    if (!code) { err.textContent = "Please enter a code."; return; }
+    if (Object.prototype.hasOwnProperty.call(CASELETS, code)) {
+      window.location.href = "caselet.html?caselet=" + encodeURIComponent(code);
+      return;
+    }
+    if (ASSESSMENTS.indexOf(code) > -1) {
+      window.location.href = "assessment-app/?code=" + encodeURIComponent(code);
+      return;
+    }
+    err.textContent = "That code wasn't recognized. Please check it and try again.";
+  }
+
+  document.getElementById("code-go").addEventListener("click", function () { route(input.value); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") route(input.value); });
+  input.addEventListener("input", function () { err.textContent = ""; });
+
+  /* Deep links: /?caselet=NEXDYN  (also ?c= / ?code=) */
+  var p = new URLSearchParams(window.location.search);
+  var deep = p.get("caselet") || p.get("c") || p.get("code");
+  if (deep) route(deep);
+})();
+</script>
+</body>
+</html>
