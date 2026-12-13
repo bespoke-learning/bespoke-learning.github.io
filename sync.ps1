@@ -20,4 +20,4 @@ if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
 git push
 if ($LASTEXITCODE -ne 0) { throw "git push failed" }
 
-Write-Host "Published. Live in about a minute: https://bespokelearning.github.io/" -ForegroundColor Green
+Write-Host "Published. Live in about a minute: https://bespoke-learning.github.io/" -ForegroundColor Green
