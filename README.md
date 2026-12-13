@@ -83,7 +83,8 @@ the assessment suite at `/assessment-app/`.
 
 ## Maintenance
 
-- Source of truth: the Obsidian vault — `WORK/CONTENT/Caselet, *.md`. Never edited by this repo.
-- `node build.mjs` regenerates `caselets.js`, `assets/` and the two tables above.
-- `sync.ps1` builds, commits and pushes (publishes to GitHub Pages).
-- Do not hand-edit `caselets.js`, `assets/`, or the generated tables.
+- Source of truth: the Obsidian vault — `WORK/CONTENT/Caselet, *.md` for caselets, `WORK/CONTENT/Assessments/assessment-app/index.html` for assessments. This repo never edits them.
+- Easiest publish: double-click `scripts/publish.bat` in the vault — it syncs assessment notes, rebuilds everything, commits and pushes.
+- `node build.mjs` alone copies the assessment suite (with its `?code=` deep-link patch), regenerates `caselets.js`, `assets/` and the two tables above.
+- `sync.ps1` does build + commit + push from the terminal.
+- Do not hand-edit `caselets.js`, `assets/`, `assessment-app/`, or the generated tables.
