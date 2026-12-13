@@ -197,10 +197,11 @@ function writeReadme(table) {
       "",
       "## Maintenance",
       "",
-      "- Source of truth: the Obsidian vault — `WORK/CONTENT/Caselet, *.md`. Never edited by this repo.",
-      "- `node build.mjs` regenerates `caselets.js`, `assets/` and the two tables above.",
-      "- `sync.ps1` builds, commits and pushes (publishes to GitHub Pages).",
-      "- Do not hand-edit `caselets.js`, `assets/`, or the generated tables.",
+      "- Source of truth: the Obsidian vault — `WORK/CONTENT/Caselet, *.md` for caselets, `WORK/CONTENT/Assessments/assessment-app/index.html` for assessments. This repo never edits them.",
+      "- Easiest publish: double-click `scripts/publish.bat` in the vault — it syncs assessment notes, rebuilds everything, commits and pushes.",
+      "- `node build.mjs` alone copies the assessment suite (with its `?code=` deep-link patch), regenerates `caselets.js`, `assets/` and the two tables above.",
+      "- `sync.ps1` does build + commit + push from the terminal.",
+      "- Do not hand-edit `caselets.js`, `assets/`, `assessment-app/`, or the generated tables.",
       ""
     ].join("\n");
     fs.writeFileSync(p, tpl, "utf8");
@@ -213,7 +214,60 @@ function writeReadme(table) {
   fs.writeFileSync(p, md, "utf8");
 }
 
+/* ------------------------------------------------- assessment suite copy */
+
+const ASSESS_SRC_DIR = path.join(CONTENT, "Assessments", "assessment-app");
+const OUT_ASSESS_DIR = path.join(ROOT, "assessment-app");
+const DEEP_LINK_MARKER = "Deep link support (gateway at bespoke-learning.github.io)";
+
+function syncAssessment() {
+  if (!fs.existsSync(ASSESS_SRC_DIR)) fail(`missing assessment source: ${ASSESS_SRC_DIR}`);
+  const srcIndex = path.join(ASSESS_SRC_DIR, "index.html");
+  if (!fs.existsSync(srcIndex)) fail(`missing ${srcIndex}`);
+  let html = fs.readFileSync(srcIndex, "utf8");
+  if (!html.includes("var ASSESSMENTS"))
+    fail(`assessment source doesn't look like the suite (no ASSESSMENTS map): ${srcIndex}`);
+
+  // Deep-link patch: /assessment-app/?code=AS opens that assessment directly.
+  if (!html.includes(DEEP_LINK_MARKER)) {
+    const eol = html.includes("\r\n") ? "\r\n" : "\n";
+    const idx = html.lastIndexOf("</script>");
+    if (idx === -1) fail(`no closing </script> found in ${srcIndex}`);
+    const snippet = [
+      "",
+      "/* Deep link support (gateway at bespoke-learning.github.io):",
+      "   /assessment-app/?code=AS opens that assessment directly. */",
+      "(function () {",
+      "  try {",
+      "    var p = new URLSearchParams(window.location.search);",
+      "    var c = (p.get(\"code\") || p.get(\"assessment\") || \"\").trim().toUpperCase();",
+      "    if (c && ASSESSMENTS[c]) {",
+      "      $(\"launch-input\").value = c;",
+      "      renderAssessment(ASSESSMENTS[c]);",
+      "    }",
+      "  } catch (e) {}",
+      "})();",
+      ""
+    ].join(eol);
+    html = html.slice(0, idx) + snippet + html.slice(idx);
+  }
+
+  // Fresh copy of the folder — the vault copy stays the source of truth
+  fs.rmSync(OUT_ASSESS_DIR, { recursive: true, force: true });
+  fs.mkdirSync(OUT_ASSESS_DIR, { recursive: true });
+  for (const abs of walk(ASSESS_SRC_DIR)) {
+    const rel = path.relative(ASSESS_SRC_DIR, abs);
+    if (rel.split(path.sep).some((seg) => seg === ".git" || seg === "node_modules")) continue;
+    const dst = path.join(OUT_ASSESS_DIR, rel);
+    fs.mkdirSync(path.dirname(dst), { recursive: true });
+    if (path.resolve(abs) === path.resolve(srcIndex)) fs.writeFileSync(dst, html, "utf8");
+    else fs.copyFileSync(abs, dst);
+  }
+}
+
 /* ------------------------------------------------------------------ main */
+
+syncAssessment();
 
 const files = fs.readdirSync(CONTENT).filter((f) => /^Caselet, .*\.md$/i.test(f)).sort();
 if (files.length === 0) fail(`no "Caselet, *.md" files found in ${CONTENT}`);
