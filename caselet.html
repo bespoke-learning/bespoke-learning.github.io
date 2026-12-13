@@ -9,7 +9,9 @@
 <body>
 
 <header class="app-bar">
-  <img class="brand-logo" src="assets/bespoke-logo.png" alt="Bespoke Learning">
+  <a class="brand-logo-link" href="index.html">
+    <img class="brand-logo" src="assets/bespoke-logo.png" alt="Bespoke Learning">
+  </a>
 </header>
 
 <div class="container">
@@ -67,8 +69,8 @@
   var entry = code && CASELETS[code];
 
   if (entry) {
-    document.title = entry.title + " · BespokeLearning";
-    document.getElementById("caselet-title").textContent = entry.title;
+    document.title = entry.name + " · BespokeLearning";
+    document.getElementById("caselet-title").textContent = entry.name;
     document.getElementById("caselet-body").innerHTML = entry.html;
     view.hidden = false;
   } else {

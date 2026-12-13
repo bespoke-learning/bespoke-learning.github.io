@@ -9,7 +9,9 @@
 <body>
 
 <header class="app-bar">
-  <img class="brand-logo" src="assets/bespoke-logo.png" alt="Bespoke Learning">
+  <a class="brand-logo-link" href="index.html">
+    <img class="brand-logo" src="assets/bespoke-logo.png" alt="Bespoke Learning">
+  </a>
 </header>
 
 <div class="container">
@@ -29,6 +31,11 @@
     <div style="margin-top:18px"><button id="code-go" class="btn" style="min-width:180px">Open</button></div>
     <div class="launch-error" id="code-error"></div>
   </section>
+
+  <!-- Master code list: every published code, caselets and assessments -->
+  <section id="code-list" class="card code-list" hidden>
+    <div id="code-list-body"></div>
+  </section>
 </div>
 
 <script src="caselets.js"></script>
@@ -36,19 +43,53 @@
 (function () {
   var CASELETS = window.CASELETS || {};
   var ASSESSMENTS = window.ASSESSMENT_CODES || [];
+  var ASSESSMENT_NAMES = window.ASSESSMENT_NAMES || {};
+  var MASTER_CODE = String(window.MASTER_CODE || "ALOX").toUpperCase();
   var input = document.getElementById("code-input");
   var err = document.getElementById("code-error");
 
   function normalize(s) {
     return String(s || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
   }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (ch) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch];
+    });
+  }
+
+  /* Master code: show every published code, caselets then assessments */
+  function showCodeList() {
+    var wrap = document.getElementById("code-list");
+    var body = document.getElementById("code-list-body");
+    var cCodes = Object.keys(CASELETS).sort(function (a, b) {
+      return CASELETS[a].name.localeCompare(CASELETS[b].name);
+    });
+    var aCodes = (Object.keys(ASSESSMENT_NAMES).length ? Object.keys(ASSESSMENT_NAMES) : ASSESSMENTS.slice())
+      .sort(function (a, b) {
+        return String(ASSESSMENT_NAMES[a] || a).localeCompare(String(ASSESSMENT_NAMES[b] || b));
+      });
+    var cRows = cCodes.map(function (code) {
+      return '<tr><td><a href="caselet.html?caselet=' + code + '">' + code + '</a></td><td>' +
+        esc(CASELETS[code].name) + "</td></tr>";
+    }).join("");
+    var aRows = aCodes.map(function (code) {
+      return '<tr><td><a href="assessment-app/?code=' + code + '">' + code + '</a></td><td>' +
+        esc(ASSESSMENT_NAMES[code] || code) + "</td></tr>";
+    }).join("");
+    body.innerHTML =
+      "<h3>Caselets (" + cCodes.length + ")</h3><table>" + cRows + "</table>" +
+      "<h3>Assessments (" + aCodes.length + ")</h3><table>" + aRows + "</table>";
+    wrap.hidden = false;
+    err.textContent = "";
+    if (wrap.scrollIntoView) wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   /* Decide what to open, basis the code only:
-     caselet  -> caselet.html?caselet=CODE
-     assessment -> assessment-app/?code=CODE            */
+     master -> full code list, caselet -> caselet.html, assessment -> assessment-app */
   function route(raw) {
     var code = normalize(raw);
     if (!code) { err.textContent = "Please enter a code."; return; }
+    if (code === MASTER_CODE) { showCodeList(); return; }
     if (Object.prototype.hasOwnProperty.call(CASELETS, code)) {
       window.location.href = "caselet.html?caselet=" + encodeURIComponent(code);
       return;
@@ -64,7 +105,7 @@
   input.addEventListener("keydown", function (e) { if (e.key === "Enter") route(input.value); });
   input.addEventListener("input", function () { err.textContent = ""; });
 
-  /* Deep links: /?caselet=NEXDYN  (also ?c= / ?code=) */
+  /* Deep links: /?caselet=NEXDYN  (also ?c= / ?code=, master works too) */
   var p = new URLSearchParams(window.location.search);
   var deep = p.get("caselet") || p.get("c") || p.get("code");
   if (deep) route(deep);

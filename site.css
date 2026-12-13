@@ -25,10 +25,12 @@ header.app-bar {
   background: #fff;
   color: var(--ink);
   padding: 12px 20px;
-  text-align: center;
+  text-align: right;
   border-bottom: 1px solid var(--line);
 }
-header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-block; }
+header.app-bar .brand-logo-link { display: inline-block; line-height: 0; }
+header.app-bar .brand-logo-link:hover .brand-logo { opacity: .85; }
+header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-block; transition: opacity .15s; }
 .card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -85,6 +87,28 @@ header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-bloc
 }
 .launch-input:focus { border-color: var(--accent); }
 .launch-error { color: var(--bad); margin-top: 14px; font-size: 14px; min-height: 20px; }
+
+/* Master code list */
+.code-list h3 {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  margin: 20px 0 4px;
+}
+.code-list h3:first-child { margin-top: 0; }
+.code-list table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.code-list td { border-top: 1px solid var(--line); padding: 7px 10px; vertical-align: top; }
+.code-list td:first-child {
+  width: 100px;
+  font-weight: 700;
+  color: var(--accent);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .5px;
+}
+.code-list a { color: var(--accent); text-decoration: none; }
+.code-list a:hover { text-decoration: underline; }
 
 /* Caselet page */
 .caselet-head { display: flex; align-items: center; gap: 16px; }

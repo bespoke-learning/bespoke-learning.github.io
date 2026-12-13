@@ -223,15 +223,17 @@
   .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 34px; }
 </style>
 <style>
-  header.app-bar { background: #fff !important; text-align: center; padding: 12px 20px; border-bottom: 1px solid #e3e7f0; }
+  header.app-bar { background: #fff !important; text-align: right; padding: 12px 20px; border-bottom: 1px solid #e3e7f0; }
   header.app-bar h1, header.app-bar p { display: none !important; }
-  header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-block; }
+  header.app-bar .brand-logo-link { display: inline-block; line-height: 0; }
+  header.app-bar .brand-logo-link:hover .brand-logo { opacity: .85; }
+  header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-block; transition: opacity .15s; }
   #assess-home, #result-home { display: none !important; }
 </style>
 </head>
 <body>
 
-<header class="app-bar"><img class="brand-logo" src="../assets/bespoke-logo.png" alt="Bespoke Learning"></header>
+<header class="app-bar"><a class="brand-logo-link" href="../index.html"><img class="brand-logo" src="../assets/bespoke-logo.png" alt="Bespoke Learning"></a></header>
 
 <div class="container">
 
@@ -308,7 +310,7 @@
 var ASSESSMENTS = {
   "AS": {
     "code": "AS",
-    "title": "Accountability Scenarios",
+    "title": "Assessment, Accountability Scenarios",
     "instructions": [
       "Duration: 15 - 25 minutes.",
       "Please read the statements below, and choose the option (A, B, C, or D) that best describes what you would do — the one that most closely aligns with your most instinctive professional response.",
@@ -548,7 +550,7 @@ var ASSESSMENTS = {
   },
   "CR": {
     "code": "CR",
-    "title": "Change Readiness",
+    "title": "Assessment, Change Readiness",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please pick one change you are currently navigating (at work or personally), and rate each statement from 1 (Strongly Disagree) to 5 (Strongly Agree) as it applies to that change.",
@@ -835,7 +837,7 @@ var ASSESSMENTS = {
   },
   "CRQ": {
     "code": "CRQ",
-    "title": "Change Readiness Quiz",
+    "title": "Assessment, Change Readiness Quiz",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read the statements below, and rate each statement on the scale 1 (Not Like Me) to 6 (Exactly Like Me) based on your current mindset and reactions to new or uncertain situations.",
@@ -1253,7 +1255,7 @@ var ASSESSMENTS = {
   },
   "YCA": {
     "code": "YCA",
-    "title": "Your Coaching Appetite",
+    "title": "Assessment, Your Coaching Appetite",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read the statements below, and rate each statement on the scale 1 (Yes, of course!) to 5 (I would not bet on it).",
@@ -1343,7 +1345,7 @@ var ASSESSMENTS = {
   },
   "YLC": {
     "code": "YLC",
-    "title": "Your Leadership Compass",
+    "title": "Assessment, Your Leadership Compass",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read each of the statements below, and mark the ones that apply to how you make choices and decisions at work.",
@@ -2009,7 +2011,7 @@ var ASSESSMENTS = {
   },
   "AYDW": {
     "code": "AYDW",
-    "title": "Are You Delegating Well",
+    "title": "Assessment, Are You Delegating Well",
     "instructions": [
       "Duration: 5 - 10 minutes.",
       "Please read the statements below, and tick-mark or write \"YES\" against every behavior you currently exhibit.",
@@ -2212,7 +2214,7 @@ var ASSESSMENTS = {
   },
   "YTS": {
     "code": "YTS",
-    "title": "Your Team Strength",
+    "title": "Assessment, Your Team Strength",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read the statements below, and rate each statement on the scale 3 (Usually), 2 (Sometimes), 1 (Rarely) based on your current team dynamics.",
@@ -2353,7 +2355,7 @@ var ASSESSMENTS = {
   },
   "YJW": {
     "code": "YJW",
-    "title": "Your Johari Window",
+    "title": "Assessment, Your Johari Window",
     "instructions": [
       "Duration: 15 - 20 minutes.",
       "Please read the statements below, and for each question distribute 5 points between options A and B (e.g., 5-0, 4-1, 3-2) such that A+B = 5.",
@@ -2761,7 +2763,7 @@ var ASSESSMENTS = {
   },
   "KLS": {
     "code": "KLS",
-    "title": "Kolb's Learning Styles",
+    "title": "Assessment, Kolb's Learning Styles",
     "instructions": [
       "Duration: 15 - 20 minutes.",
       "Please read the statements below. If you agree more than you disagree, mark \"Agree\"; if you disagree more than you agree, mark \"Disagree\".",
@@ -4120,7 +4122,7 @@ var ASSESSMENTS = {
   },
   "LDS": {
     "code": "LDS",
-    "title": "Leadership Decision Styles",
+    "title": "Assessment, Leadership Decision Styles",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please examine the following pairs of statements, and distribute 7 points between each pair (e.g., 7-0, 6-1, 5-2, 4-3) based on what you believe or do in your day-to-day actions. The total for each pair must equal 7.",
@@ -4617,7 +4619,7 @@ var ASSESSMENTS = {
   },
   "LS": {
     "code": "LS",
-    "title": "Leadership Scenarios",
+    "title": "Assessment, Leadership Scenarios",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read the situations below, and select the leadership style (A, B, C, or D) that best matches the needs of each scenario.",
@@ -4740,7 +4742,7 @@ var ASSESSMENTS = {
   },
   "SLS": {
     "code": "SLS",
-    "title": "Situational Leadership Styles",
+    "title": "Assessment, Situational Leadership Styles",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read each scenario carefully, and match the leadership style (S1-S4) to the development level (D1-D4) of the individual for a specific task.",
@@ -4863,7 +4865,7 @@ var ASSESSMENTS = {
   },
   "YPS": {
     "code": "YPS",
-    "title": "Your Personality Style",
+    "title": "Assessment, Your Personality Style",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read the statements below, and from each set of four statements pick the ONE statement whose attributes match closest to your personality or your preferences.",
@@ -5420,7 +5422,7 @@ var ASSESSMENTS = {
   },
   "YPB": {
     "code": "YPB",
-    "title": "Your Personal Brand",
+    "title": "Assessment, Your Personal Brand",
     "instructions": [
       "Duration: 5 - 10 minutes.",
       "Please read the statements below, and rate yourself on the scale 1 (Never) to 10 (Always) considering how your \"corporate presence\" is perceived by others in your professional network.",
@@ -5521,7 +5523,7 @@ var ASSESSMENTS = {
   },
   "AYC": {
     "code": "AYC",
-    "title": "Are You Consultative",
+    "title": "Assessment, Are You Consultative",
     "instructions": [
       "Duration: 15 - 30 minutes.",
       "Please read the statements below, and for each sales scenario choose the best option according to your judgment.",
@@ -5971,7 +5973,7 @@ var ASSESSMENTS = {
   },
   "YSR": {
     "code": "YSR",
-    "title": "Your Strategic Readiness",
+    "title": "Assessment, Your Strategic Readiness",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read each situation below, and select the action that most closely reflects how you currently handle such challenges in your own organisation.",
@@ -6112,7 +6114,7 @@ var ASSESSMENTS = {
   },
   "YSOM": {
     "code": "YSOM",
-    "title": "You Stress-O-Meter",
+    "title": "Assessment, You Stress-O-Meter",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read the statements below, and rate each statement on the scale 1 (Never), 2 (Rarely), 3 (Sometimes), 4 (Often), 5 (Always) based on your current job experience.",
@@ -6314,7 +6316,7 @@ var ASSESSMENTS = {
   },
   "YCMS": {
     "code": "YCMS",
-    "title": "Your Conflict Management Style",
+    "title": "Assessment, Your Conflict Management Style",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "For each pair, hold in mind a situation where your wishes differ from another person's, then pick the response (A or B) closest to your instinct.",
@@ -6834,7 +6836,7 @@ var ASSESSMENTS = {
   },
   "YUI": {
     "code": "YUI",
-    "title": "Your Urgency Index",
+    "title": "Assessment, Your Urgency Index",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Put a number against each statement below that most closely represents your normal behaviors or attitudes, on the scale 0 = never, 1 = occasionally, 2 = sometimes, 3 = frequently, 4 = always.",
@@ -6966,7 +6968,7 @@ var ASSESSMENTS = {
   },
   "WBT": {
     "code": "WBT",
-    "title": "Whole Brain Thinking",
+    "title": "Assessment, Whole Brain Thinking",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Rate each statement from 1 (Rarely like me) to 5 (Very much like me) based on how you naturally prefer to think and work.",
@@ -7202,7 +7204,7 @@ var ASSESSMENTS = {
   },
   "YCS": {
     "code": "YCS",
-    "title": "Your Character Strengths",
+    "title": "Assessment, Your Character Strengths",
     "instructions": [
       "Duration: 15 - 20 minutes.",
       "Rate each statement from 1 (Very unlike me) to 5 (Very much like me) based on how true it is of you in your work life.",
@@ -7510,7 +7512,7 @@ var ASSESSMENTS = {
   },
   "YBFP": {
     "code": "YBFP",
-    "title": "Your Big Five Profile",
+    "title": "Assessment, Your Big Five Profile",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Rate each statement from 1 (Disagree) to 5 (Agree) based on how true it is of you in your work life.",
@@ -7797,7 +7799,7 @@ var ASSESSMENTS = {
   },
   "SA": {
     "code": "SA",
-    "title": "Situational Assertiveness",
+    "title": "Assessment, Situational Assertiveness",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Please read each situation below, and select the option (a, b, or c) that most closely matches how you would actually respond.",
@@ -8034,7 +8036,7 @@ var ASSESSMENTS = {
   },
   "YGI": {
     "code": "YGI",
-    "title": "Your GRIT Index",
+    "title": "Assessment, Your GRIT Index",
     "instructions": [
       "Duration: 5 - 10 minutes.",
       "Rate each statement from 1 (Not like me at all) to 5 (Very much like me) based on how much it describes you.",
@@ -8164,7 +8166,7 @@ var ASSESSMENTS = {
   },
   "YDMS": {
     "code": "YDMS",
-    "title": "Your Decision-Making Style",
+    "title": "Assessment, Your Decision-Making Style",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Rate each statement from 1 (Strongly disagree) to 5 (Strongly agree) based on how you usually go about making important decisions.",
@@ -8451,7 +8453,7 @@ var ASSESSMENTS = {
   },
   "YEI": {
     "code": "YEI",
-    "title": "Your Emotions Index",
+    "title": "Assessment, Your Emotions Index",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Rate each statement from 1 (Strongly disagree) to 5 (Strongly agree) based on your emotions or reactions associated with emotions.",
@@ -8639,7 +8641,7 @@ var ASSESSMENTS = {
   },
   "YEP": {
     "code": "YEP",
-    "title": "Your Empathy Profile",
+    "title": "Assessment, Your Empathy Profile",
     "instructions": [
       "Duration: 10 - 15 minutes.",
       "Rate each statement from 1 (Does not describe me well) to 5 (Describes me very well) based on how well it describes your thoughts and feelings in a variety of situations.",
@@ -8932,7 +8934,7 @@ var ASSESSMENTS = {
   },
   "YTR": {
     "code": "YTR",
-    "title": "Your Team Role",
+    "title": "Assessment, Your Team Role",
     "instructions": [
       "Duration: 15 - 20 minutes.",
       "For each of the seven questions, distribute a total of 10 points among the eight statements (A - H) to show how much each describes you.",
