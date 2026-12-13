@@ -198,7 +198,7 @@ function writeReadme(table) {
       "## Maintenance",
       "",
       "- Source of truth: the Obsidian vault — `WORK/CONTENT/Caselet, *.md` for caselets, `WORK/CONTENT/Assessments/assessment-app/index.html` for assessments. This repo never edits them.",
-      "- Easiest publish: double-click `scripts/publish.bat` in the vault — it syncs assessment notes, rebuilds everything, commits and pushes.",
+      "- Easiest publish: double-click `scripts/github-push.bat` in the vault — it syncs assessment notes, rebuilds everything, commits and pushes.",
       "- `node build.mjs` alone copies the assessment suite (with its `?code=` deep-link patch), regenerates `caselets.js`, `assets/` and the two tables above.",
       "- `sync.ps1` does build + commit + push from the terminal.",
       "- Do not hand-edit `caselets.js`, `assets/`, `assessment-app/`, or the generated tables.",
@@ -218,7 +218,14 @@ function writeReadme(table) {
 
 const ASSESS_SRC_DIR = path.join(CONTENT, "Assessments", "assessment-app");
 const OUT_ASSESS_DIR = path.join(ROOT, "assessment-app");
-const DEEP_LINK_MARKER = "Deep link support (gateway at bespoke-learning.github.io)";
+const BRAND_SRC = path.join(CONTENT, "TEMPLATES", "Brand", "bespoke logo.png");
+const DEEP_LINK_MARKER = "Universal gateway (bespoke-learning.github.io)";
+
+function copyBrandLogo() {
+  if (!fs.existsSync(BRAND_SRC)) fail(`brand logo not found: ${BRAND_SRC}`);
+  fs.mkdirSync(OUT_ASSETS, { recursive: true });
+  fs.copyFileSync(BRAND_SRC, path.join(OUT_ASSETS, "bespoke-logo.png"));
+}
 
 function syncAssessment() {
   if (!fs.existsSync(ASSESS_SRC_DIR)) fail(`missing assessment source: ${ASSESS_SRC_DIR}`);
@@ -228,15 +235,36 @@ function syncAssessment() {
   if (!html.includes("var ASSESSMENTS"))
     fail(`assessment source doesn't look like the suite (no ASSESSMENTS map): ${srcIndex}`);
 
-  // Deep-link patch: /assessment-app/?code=AS opens that assessment directly.
+  // Universal header: brand logo only, no caption text
+  const headerNew =
+    '<header class="app-bar"><img class="brand-logo" src="../assets/bespoke-logo.png" alt="Bespoke Learning"></header>';
+  if (!/<header class="app-bar">[\s\S]*?<\/header>/.test(html))
+    fail(`assessment source has no .app-bar header to replace: ${srcIndex}`);
+  html = html.replace(/<header class="app-bar">[\s\S]*?<\/header>/, headerNew);
+
+  // White header bar + hide the suite's own Home buttons (their JS listeners stay wired)
+  const styleBlock = [
+    "<style>",
+    "  header.app-bar { background: #fff !important; text-align: center; padding: 12px 20px; border-bottom: 1px solid #e3e7f0; }",
+    "  header.app-bar h1, header.app-bar p { display: none !important; }",
+    "  header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-block; }",
+    "  #assess-home, #result-home { display: none !important; }",
+    "</style>",
+    ""
+  ].join(html.includes("\r\n") ? "\r\n" : "\n");
+  if (!html.includes("header.app-bar .brand-logo"))
+    html = html.replace("</head>", styleBlock + "</head>");
+
+  // Universal gateway: open the assessment directly when a code is present,
+  // otherwise send the visitor to the root gateway to type a code.
   if (!html.includes(DEEP_LINK_MARKER)) {
     const eol = html.includes("\r\n") ? "\r\n" : "\n";
     const idx = html.lastIndexOf("</script>");
     if (idx === -1) fail(`no closing </script> found in ${srcIndex}`);
     const snippet = [
       "",
-      "/* Deep link support (gateway at bespoke-learning.github.io):",
-      "   /assessment-app/?code=AS opens that assessment directly. */",
+      "/* Universal gateway (bespoke-learning.github.io): open the assessment",
+      "   directly, or fall through to the root gateway to enter a code. */",
       "(function () {",
       "  try {",
       "    var p = new URLSearchParams(window.location.search);",
@@ -244,8 +272,10 @@ function syncAssessment() {
       "    if (c && ASSESSMENTS[c]) {",
       "      $(\"launch-input\").value = c;",
       "      renderAssessment(ASSESSMENTS[c]);",
+      "      return;",
       "    }",
       "  } catch (e) {}",
+      "  window.location.replace(\"../\" + window.location.search);",
       "})();",
       ""
     ].join(eol);
@@ -267,6 +297,7 @@ function syncAssessment() {
 
 /* ------------------------------------------------------------------ main */
 
+copyBrandLogo();
 syncAssessment();
 
 const files = fs.readdirSync(CONTENT).filter((f) => /^Caselet, .*\.md$/i.test(f)).sort();

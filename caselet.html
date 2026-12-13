@@ -9,8 +9,7 @@
 <body>
 
 <header class="app-bar">
-  <h1>BespokeLearning</h1>
-  <p>Caselet Bank</p>
+  <img class="brand-logo" src="assets/bespoke-logo.png" alt="Bespoke Learning">
 </header>
 
 <div class="container">
@@ -28,11 +27,7 @@
       </svg>
       <div>
         <h2 id="caselet-title"></h2>
-        <p class="sub">Caselet Bank · BespokeLearning</p>
       </div>
-    </div>
-    <div class="caselet-tools">
-      <button class="btn secondary" id="caselet-home">Enter another code</button>
     </div>
     <div class="caselet-body" id="caselet-body"></div>
   </section>
@@ -65,7 +60,6 @@
   }
   function goHome() { window.location.href = "index.html"; }
 
-  document.getElementById("caselet-home").addEventListener("click", goHome);
   document.getElementById("error-home").addEventListener("click", goHome);
 
   var p = new URLSearchParams(window.location.search);

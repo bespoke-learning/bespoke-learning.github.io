@@ -222,13 +222,16 @@
   .just { margin-top: 3px; color: var(--muted); font-size: 13px; font-style: italic; }
   .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 34px; }
 </style>
+<style>
+  header.app-bar { background: #fff !important; text-align: center; padding: 12px 20px; border-bottom: 1px solid #e3e7f0; }
+  header.app-bar h1, header.app-bar p { display: none !important; }
+  header.app-bar .brand-logo { height: 48px; max-width: 100%; display: inline-block; }
+  #assess-home, #result-home { display: none !important; }
+</style>
 </head>
 <body>
 
-<header class="app-bar">
-  <h1>Self-Assessment Suite</h1>
-  <p>Confidential · answers stay in this tab only</p>
-</header>
+<header class="app-bar"><img class="brand-logo" src="../assets/bespoke-logo.png" alt="Bespoke Learning"></header>
 
 <div class="container">
 
@@ -10365,8 +10368,8 @@ $("reveal-retake").addEventListener("click", function () {
   if (current) renderAssessment(current);
 });
 
-/* Deep link support (gateway at bespoke-learning.github.io):
-   /assessment-app/?code=AS opens that assessment directly. */
+/* Universal gateway (bespoke-learning.github.io): open the assessment
+   directly, or fall through to the root gateway to enter a code. */
 (function () {
   try {
     var p = new URLSearchParams(window.location.search);
@@ -10374,8 +10377,10 @@ $("reveal-retake").addEventListener("click", function () {
     if (c && ASSESSMENTS[c]) {
       $("launch-input").value = c;
       renderAssessment(ASSESSMENTS[c]);
+      return;
     }
   } catch (e) {}
+  window.location.replace("../" + window.location.search);
 })();
 </script>
 </body>
